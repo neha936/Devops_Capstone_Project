@@ -1,0 +1,67 @@
+# Template used for BOTH the blue and the green deployment.
+# scripts/deploy.sh replaces __COLOR__, __IMAGE__ and __VERSION__.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task-api-__COLOR__
+  namespace: capstone
+  labels:
+    app: task-api
+    color: __COLOR__
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: task-api
+      color: __COLOR__
+  template:
+    metadata:
+      labels:
+        app: task-api
+        color: __COLOR__
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: task-api
+          image: __IMAGE__
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_VERSION
+              value: "__VERSION__"
+            - name: DEPLOY_COLOR
+              value: "__COLOR__"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+      volumes:
+        - name: tmp
+          emptyDir: {}
