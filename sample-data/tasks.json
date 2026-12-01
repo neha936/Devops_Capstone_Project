@@ -1,0 +1,6 @@
+[
+  {"id": 1, "title": "Set up GitHub repository", "done": true},
+  {"id": 2, "title": "Write Dockerfile", "done": true},
+  {"id": 3, "title": "Create CI/CD pipeline", "done": false},
+  {"id": 4, "title": "Deploy to Kubernetes", "done": false}
+]
