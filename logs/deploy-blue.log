@@ -1,0 +1,44 @@
+==> Base setup (namespace, monitoring)
+namespace/capstone created
+secret/grafana-admin created
+configmap/prometheus-config created
+configmap/grafana-datasource created
+configmap/grafana-dashboard-provider created
+configmap/grafana-dashboards created
+deployment.apps/grafana created
+service/grafana created
+deployment.apps/prometheus created
+service/prometheus created
+==> Live colour: none  ->  deploying capstone-app:local (v1.0.0) to: blue
+deployment.apps/task-api-blue created
+Waiting for deployment "task-api-blue" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "task-api-blue" rollout to finish: 1 of 2 updated replicas are available...
+deployment "task-api-blue" successfully rolled out
+==> Smoke test on the new (blue) pods before switching traffic
+  OK   /health
+  OK   /ready
+  OK   /api/tasks
+Smoke test passed for http://localhost:18080
+==> Switching live traffic to blue
+service/task-api created
+==> Smoke test on the live service
+  OK   /health
+  OK   /ready
+  OK   /api/tasks
+Smoke test passed for http://localhost:18081
+==> Deployment complete. Live colour is now: blue (previous: none kept for instant rollback)
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/grafana         0/1     1            0           15s
+deployment.apps/prometheus      0/1     1            0           15s
+deployment.apps/task-api-blue   2/2     2            2           14s
+
+NAME                                 READY   STATUS              RESTARTS   AGE
+pod/grafana-5cc58c4f8-x4lk5          0/1     ContainerCreating   0          15s
+pod/prometheus-54984dcb45-f5xb8      0/1     ContainerCreating   0          15s
+pod/task-api-blue-7dfcc77c57-7kmxc   1/1     Running             0          14s
+pod/task-api-blue-7dfcc77c57-96sqq   1/1     Running             0          14s
+
+NAME                 TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/grafana      NodePort   10.96.39.13    <none>        3000:30030/TCP   15s
+service/prometheus   NodePort   10.96.62.146   <none>        9090:30090/TCP   15s
+service/task-api     NodePort   10.96.16.131   <none>        80:30080/TCP     3s

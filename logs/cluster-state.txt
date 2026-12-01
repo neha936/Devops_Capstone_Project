@@ -1,0 +1,24 @@
+NAME                                 READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/grafana-5cc58c4f8-x4lk5          1/1     Running   0          81s   10.244.0.5    capstone-test-control-plane   <none>           <none>
+pod/prometheus-54984dcb45-f5xb8      1/1     Running   0          81s   10.244.0.6    capstone-test-control-plane   <none>           <none>
+pod/task-api-blue-7dfcc77c57-7kmxc   1/1     Running   0          80s   10.244.0.7    capstone-test-control-plane   <none>           <none>
+pod/task-api-blue-7dfcc77c57-96sqq   1/1     Running   0          80s   10.244.0.8    capstone-test-control-plane   <none>           <none>
+pod/task-api-green-cff5478f4-f6fhq   1/1     Running   0          53s   10.244.0.9    capstone-test-control-plane   <none>           <none>
+pod/task-api-green-cff5478f4-ktkrg   1/1     Running   0          53s   10.244.0.10   capstone-test-control-plane   <none>           <none>
+
+NAME                 TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/grafana      NodePort   10.96.39.13    <none>        3000:30030/TCP   82s   app=grafana
+service/prometheus   NodePort   10.96.62.146   <none>        9090:30090/TCP   82s   app=prometheus
+service/task-api     NodePort   10.96.16.131   <none>        80:30080/TCP     70s   app=task-api,color=blue
+
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                    SELECTOR
+deployment.apps/grafana          1/1     1            1           82s   grafana      grafana/grafana:11.1.0    app=grafana
+deployment.apps/prometheus       1/1     1            1           82s   prometheus   prom/prometheus:v2.53.0   app=prometheus
+deployment.apps/task-api-blue    2/2     2            2           81s   task-api     capstone-app:local        app=task-api,color=blue
+deployment.apps/task-api-green   2/2     2            2           54s   task-api     capstone-app:local        app=task-api,color=green
+
+NAME                                       DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                    SELECTOR
+replicaset.apps/grafana-5cc58c4f8          1         1         1       82s   grafana      grafana/grafana:11.1.0    app=grafana,pod-template-hash=5cc58c4f8
+replicaset.apps/prometheus-54984dcb45      1         1         1       82s   prometheus   prom/prometheus:v2.53.0   app=prometheus,pod-template-hash=54984dcb45
+replicaset.apps/task-api-blue-7dfcc77c57   2         2         2       81s   task-api     capstone-app:local        app=task-api,color=blue,pod-template-hash=7dfcc77c57
+replicaset.apps/task-api-green-cff5478f4   2         2         2       54s   task-api     capstone-app:local        app=task-api,color=green,pod-template-hash=cff5478f4

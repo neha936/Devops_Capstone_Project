@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.2.2, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: capstone
+collecting ... collected 7 items
+
+app/tests/test_app.py::test_index PASSED                                 [ 14%]
+app/tests/test_app.py::test_health_and_ready PASSED                      [ 28%]
+app/tests/test_app.py::test_list_tasks_loads_sample_data PASSED          [ 42%]
+app/tests/test_app.py::test_create_and_get_task PASSED                   [ 57%]
+app/tests/test_app.py::test_create_task_validation PASSED                [ 71%]
+app/tests/test_app.py::test_task_not_found PASSED                        [ 85%]
+app/tests/test_app.py::test_metrics_endpoint PASSED                      [100%]
+
+============================== 7 passed in 1.29s ==============================
