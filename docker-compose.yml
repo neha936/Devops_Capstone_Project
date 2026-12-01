@@ -1,0 +1,33 @@
+# Local run: app + Prometheus + Grafana (no Kubernetes needed)
+services:
+  app:
+    build: .
+    image: capstone-app:local
+    ports:
+      - "5000:5000"
+    environment:
+      APP_VERSION: "1.0.0"
+      DEPLOY_COLOR: "local"
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./monitoring/grafana/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./monitoring/grafana/dashboard-provider.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
+      - ./monitoring/grafana/app-dashboard.json:/var/lib/grafana/dashboards/app-dashboard.json:ro
+    depends_on:
+      - prometheus
